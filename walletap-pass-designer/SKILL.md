@@ -133,13 +133,19 @@ If the user mentions stamps, punch cards, "buy 9 get 1 free", or anything that c
 {
   "useStampCollection": true,
   "stampCount": 10,
-  "stamp": { "fileId": "file_<icon>" }
+  "stamp": { "fileId": "file_<icon>" },
+  "hero": { "fileId": "file_<banner>" }
 }
 ```
 
-The stamp icon should be a single-color silhouette (☕ for coffee, 🍕 for pizza, 🥐 for bakery, ★ for generic). Upload it as a `template_stamp` purpose so the dimensions are right. The `balance` field on each issued pass tracks how many stamps the customer has collected.
+**Both images are required.** This is the most common gotcha — `stamp` alone is not enough.
 
-For "buy N get 1 free" math: `stampCount` is the number of stamps **required for a reward** — 10 means the customer collects 10 stamps and the 11th visit is free. Default to 10 if the user doesn't specify; 5 is a faster reward cycle for low-frequency businesses (bakeries, brunch spots).
+- **`stamp`** is the small icon for each individual stamp position. Single-color silhouette, transparent background. ☕ for coffee, 🍕 for pizza, 🥐 for bakery, ★ for generic. Upload with `purpose: "template_stamp"`.
+- **`hero`** is the wide banner image that sits **behind** the stamps as a dimmed background. The Walletap server generates one PNG per possible collected-count (0 stamps, 1 stamp, 2 stamps, … N stamps) by compositing the stamps on top of this banner. Without it, the server skips banner generation entirely and the pass renders with no stamps visible at all. Upload with `purpose: "template_hero"`.
+
+So always ask the user — or pick a sensible default — for **two** images before calling `create_template` on a stamp card. If the brand has photography, use a relevant shot for the banner (steaming espresso, fresh croissant, gym interior). If they don't, a textured color fill or repeating-pattern image works. Don't skip it.
+
+The `balance` field on each issued pass tracks how many stamps the customer has collected. For "buy N get 1 free" math: `stampCount` is the number of stamps **required for a reward** — 10 means the customer collects 10 stamps and the 11th visit is free. Default to 10 if the user doesn't specify; 5 is a faster reward cycle for low-frequency businesses (bakeries, brunch spots).
 
 ---
 

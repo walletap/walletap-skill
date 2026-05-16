@@ -44,23 +44,26 @@ Set `program` per-pass to the loyalty program name (e.g., "Stamp Card").
 ]
 ```
 
-## Stamp config
+## Stamp config — BOTH images are required
 ```json
 {
   "useStampCollection": true,
   "stampCount": 10,
-  "stamp": { "fileId": "<upload coffee bean / cup icon>" }
+  "stamp": { "fileId": "<file id of stamp icon>" },
+  "hero": { "fileId": "<file id of banner image>" }
 }
 ```
 
-Default to 10 stamps. Use 5 for bakeries / sandwich shops where customers visit less frequently. Stamp icon should be a single-color silhouette — a coffee bean, a cup, or the brand's mark simplified. Upload via `upload_file_from_url` with `purpose: "template_stamp"`.
+Stamp cards REQUIRE **two** image uploads for the stamps to render at all:
+
+- **`stamp`** — small icon for each stamp position. Single-color silhouette of a coffee bean, cup, or the brand's mark simplified. Upload with `purpose: "template_stamp"`.
+- **`hero`** — wide banner image that sits behind the stamps as a dimmed background. The Walletap server composites the stamps on top of this banner to generate one PNG per possible collected-count. Without `hero` the banner generation is skipped and the pass shows no stamps. Upload with `purpose: "template_hero"`.
+
+Default to 10 stamps. Use 5 for bakeries / sandwich shops where customers visit less frequently.
 
 ## Redemption
 - `enableBarcode: true` — barista scans the pass at checkout to add a stamp
 - `enableNFC: false` — unless the café actually has NFC terminals (rare)
-
-## Hero / strip image
-Skip both unless the brand has strong photography. A clean color background with a centered logo looks more polished than a stock-photo-of-coffee strip.
 
 ## Full template payload (example: Aurora Coffee, forest palette)
 ```json
@@ -76,6 +79,7 @@ Skip both unless the brand has strong photography. A clean color background with
     "useStampCollection": true,
     "stampCount": 10,
     "stamp": { "fileId": "file_<bean_icon>" },
+    "hero": { "fileId": "file_<banner_image>" },
     "header": [
       { "id": "program", "label": "PROGRAM", "fieldValue": "custom" }
     ],
