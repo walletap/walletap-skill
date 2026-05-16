@@ -97,18 +97,35 @@ Default to 10 stamps. Use 5 for bakeries / sandwich shops where customers visit 
 ```
 
 ## Issuing a first pass
+
+Stamp count is the top-level `collectedStamps` field — NOT `templateFields.balance`. The server reads it to pick the right pre-generated banner.
+
 ```json
 {
   "templateId": "<template_id>",
   "passes": [{
     "templateId": "<template_id>",
     "email": "customer@example.com",
+    "collectedStamps": 0,
     "templateFields": {
       "program": "Stamp Card",
       "accountName": "Jane Doe",
-      "balance": 0,
       "details": "Collect 10 stamps, get a free drink on us."
     }
+  }]
+}
+```
+
+To issue a pass that already has stamps collected (e.g., a migration from a paper card), set `collectedStamps` to the right number:
+
+```json
+{
+  "templateId": "<template_id>",
+  "passes": [{
+    "templateId": "<template_id>",
+    "email": "customer@example.com",
+    "collectedStamps": 4,
+    "templateFields": { "accountName": "Jane Doe" }
   }]
 }
 ```

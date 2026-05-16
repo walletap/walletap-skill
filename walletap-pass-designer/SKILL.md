@@ -145,7 +145,23 @@ If the user mentions stamps, punch cards, "buy 9 get 1 free", or anything that c
 
 So always ask the user — or pick a sensible default — for **two** images before calling `create_template` on a stamp card. If the brand has photography, use a relevant shot for the banner (steaming espresso, fresh croissant, gym interior). If they don't, a textured color fill or repeating-pattern image works. Don't skip it.
 
-The `balance` field on each issued pass tracks how many stamps the customer has collected. For "buy N get 1 free" math: `stampCount` is the number of stamps **required for a reward** — 10 means the customer collects 10 stamps and the 11th visit is free. Default to 10 if the user doesn't specify; 5 is a faster reward cycle for low-frequency businesses (bakeries, brunch spots).
+The per-pass stamp count goes in the **top-level `collectedStamps`** field on each issued pass — NOT in `templateFields.balance`, NOT in `templateFields.collectedStamps`. Example:
+
+```json
+{
+  "templateId": "<template_id>",
+  "passes": [{
+    "templateId": "<template_id>",
+    "email": "customer@example.com",
+    "collectedStamps": 2,
+    "templateFields": { "accountName": "Jane Doe" }
+  }]
+}
+```
+
+The server reads this number to pick which pre-generated banner to show (`stamps_2.png` for 2 collected, etc.). Omit it for a fresh pass starting at 0.
+
+For "buy N get 1 free" math: `stampCount` on the template is the number of stamps **required for a reward** — 10 means the customer collects 10 stamps and the 11th visit is free. Default to 10 if the user doesn't specify; 5 is a faster reward cycle for low-frequency businesses (bakeries, brunch spots).
 
 ---
 
